@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ask AI | KARIOS EXAM GENIUS V2</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+<div class="container ask-container">
+
+  <h2>❓ Ask Your Question</h2>
+
+  <form method="POST" action="/ask">
+    <textarea name="question" rows="4" placeholder="E.g. Explain Newton’s second law..." required></textarea>
+    <button type="submit" class="btn full-width">🚀 Get Answer</button>
+  </form>
+
+  <button onclick="window.location.href='/dashboard'" class="btn full-width" style="margin-top:15px;">🏠 Back to Dashboard</button>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,155 @@
+/* === Reset & Base === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+body {
+  background: #0f172a;
+  color: #f8fafc;
+  line-height: 1.6;
+}
+p { margin-bottom: 15px; }
+h1, h2, h3 {
+  color: #facc15;
+  text-align: center;
+  margin-bottom: 20px;
+  text-shadow: 0 0 8px #facc15, 0 0 16px #facc15;
+}
+
+/* === Container === */
+.container {
+  width: 95%;
+  max-width: 850px;
+  margin: 20px auto;
+  padding: 30px;
+  background: #1e293b;
+  border-radius: 20px; /* bigger radius for container */
+  box-shadow: 0 0 30px rgba(250,204,21,0.2);
+}
+
+/* === Forms === */
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 20px; /* rounded inputs */
+  border: 1px solid #444;
+  background: #121212;
+  color: #fefefe;
+  font-size: 15px;
+}
+textarea { resize: vertical; }
+
+/* === Buttons & Links as Buttons === */
+button, .btn, .info-btn, .logout-btn, .back-buttons a {
+  display: inline-block;
+  text-align: center;
+  font-weight: bold;
+  border: none;
+  border-radius: 25px; /* fully rounded */
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+button, .btn {
+  background: #facc15;
+  color: #1e293b;
+}
+button:hover, .btn:hover {
+  background: #fde047;
+  box-shadow: 0 5px 15px rgba(250,204,21,0.5);
+}
+
+.info-btn {
+  background: #334155;
+  color: #facc15;
+  border: 1px solid #475569;
+}
+.info-btn:hover {
+  background: #475569;
+  box-shadow: 0 5px 15px rgba(250,204,21,0.5);
+}
+
+
+/* Logout button */
+.logout-btn {
+  background: #ff4c4c;
+  color: white;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: #d93636;
+  box-shadow: 0 0 10px rgba(255, 76, 76, 0.7);
+}
+
+
+.back-buttons a {
+  background: #facc15;
+  color: #1e293b;
+}
+.back-buttons a:hover {
+  background: #fde047;
+  box-shadow: 0 5px 15px rgba(250,204,21,0.5);
+}
+
+/* Make links look like buttons */
+a.btn { display: inline-block; }
+
+/* === AI Answer Box & Flash Messages === */
+.ai-response, .answer-box, .flash-messages li {
+  background: #111;
+  color: #eee;
+  border: 1px solid #444;
+  border-radius: 20px;
+  padding: 15px;
+  white-space: pre-line;
+  margin: 10px 0;
+}
+
+/* Back buttons container */
+.back-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+/* Top-right logout */
+.top-right {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}
+
+/* Ask container */
+.ask-container {
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(250,204,21,0.3);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === Responsive === */
+@media (max-width: 600px) {
+  .container { padding: 20px; }
+  input, textarea { font-size: 14px; padding: 12px; }
+  button, .btn, .info-btn, .logout-btn, .back-buttons a { padding: 12px 16px; font-size: 14px; }
+  h1 { font-size: 1.8rem; }
+}

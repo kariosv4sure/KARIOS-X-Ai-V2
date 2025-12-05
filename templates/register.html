@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | KARIOS EXAM GENIUS V2</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+<div class="container">
+  <h1>📝 Create Account</h1>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul class="flash-messages">
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" action="{{ url_for('register') }}">
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" id="password" name="password" placeholder="Password" required>
+    <div id="strength" class="ai-response">🔐 Use 8+ chars, symbols, uppercase & numbers</div>
+    <button type="submit">Register</button>
+  </form>
+  <p>Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+</div>
+
+<script>
+const pwd = document.getElementById('password');
+const strength = document.getElementById('strength');
+pwd.addEventListener('input', () => {
+  const v = pwd.value;
+  let s = "❌ Weak";
+  strength.style.color = "orangered";
+  if (v.length >= 8 && /[A-Z]/.test(v) && /[0-9]/.test(v) && /[!@#\$%\^&\*]/.test(v)) {
+    s = "✅ Strong Password!";
+    strength.style.color = "lightgreen";
+  }
+  strength.textContent = "🔐 " + s;
+});
+</script>
+</body>
+</html>

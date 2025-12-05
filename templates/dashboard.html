@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | KARIOS EXAM GENIUS V2</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+<style>
+  /* Make dashboard sections more organized */
+  .dashboard-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+  }
+
+  .dashboard-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background:#111;
+    padding:15px;
+    border-radius:10px;
+    width:100%;
+    max-width:400px;
+    text-align:center;
+    margin:auto;
+  }
+
+  .dashboard-actions {
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    margin-top:20px;
+    width:100%;
+    max-width:400px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  /* Logout reposition */
+  .top-right {
+    text-align:right;
+    margin-bottom:20px;
+  }
+
+  @media (min-width:600px){
+    .dashboard-header {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="top-right">
+  <button onclick="window.location.href='{{ url_for('logout') }}'" class="btn logout-btn">🚪 Logout</button>
+</div>
+  <div class="dashboard-header">
+    <h1>👋 Welcome, {{ user['username'] }}</h1>
+  </div>
+
+  <div class="dashboard-info">
+    <p><strong>Email:</strong> {{ user['email'] }}</p>
+    <p><strong>Status:</strong> Verified ✅</p>
+  </div>
+
+  <div class="dashboard-actions">
+    <button onclick="window.location.href='/ask'" class="btn full-width">❓ Go to Question Page</button>
+    <button onclick="window.location.href='mailto:ifeanyichukwucollins008@gmail.com'" class="btn full-width">📧 Email</button>
+    <button onclick="window.location.href='https://wa.me/2347084007921'" class="btn full-width">📞 WhatsApp</button>
+    <button onclick="window.location.href='https://kv-websites.vercel.app'" class="btn full-width" target="_blank">🌍 Website</button>
+  </div>
+
+</div>
+</body>
+</html>
